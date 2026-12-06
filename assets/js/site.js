@@ -254,6 +254,60 @@
     });
   });
 
+
+  /* Notes reel: keep motion optional and leave a native scroll strip without JavaScript. */
+  document.querySelectorAll(".notes-reel").forEach(function (reel) {
+    var button = reel.querySelector("[data-notes-reel-toggle]");
+    var viewport = reel.querySelector(".notes-reel__viewport");
+    var track = reel.querySelector(".notes-reel__track");
+    var sequence = reel.querySelector(".notes-reel__sequence");
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var syncMotion = function () {
+      reel.classList.toggle("is-moving", !motion.matches);
+      if (motion.matches) {
+        reel.classList.remove("is-paused");
+        reel.classList.remove("is-focus-paused");
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = "Pause motion";
+        button.hidden = true;
+        viewport.scrollLeft = 0;
+      } else {
+        button.hidden = false;
+      }
+    };
+
+    button.addEventListener("click", function () {
+      var paused = reel.classList.toggle("is-paused");
+      button.setAttribute("aria-pressed", String(paused));
+      button.textContent = paused ? "Resume motion" : "Pause motion";
+    });
+
+    reel.addEventListener("focusin", function (event) {
+      var card = event.target.closest(".notes-reel__card");
+      var keyboardCard = card && card.matches(":focus-visible") && !motion.matches;
+      reel.classList.toggle("is-focus-paused", !!keyboardCard);
+      if (!keyboardCard) return;
+      var cards = Array.prototype.slice.call(sequence.children);
+      var index = cards.indexOf(card);
+      var animation = track.getAnimations()[0];
+      if (index >= 0 && animation) {
+        animation.currentTime = animation.effect.getTiming().duration *
+          (card.offsetLeft - cards[0].offsetLeft) / sequence.offsetWidth;
+        viewport.scrollLeft = 0;
+      }
+    });
+
+    reel.addEventListener("focusout", function (event) {
+      if (reel.contains(event.relatedTarget)) return;
+      reel.classList.remove("is-focus-paused");
+      if (!reel.classList.contains("is-paused")) viewport.scrollLeft = 0;
+    });
+
+    onMediaChange(motion, syncMotion);
+    syncMotion();
+  });
+
   /* Tables: let wide tables scroll sideways on phones, and hide header rows left blank in Markdown. */
 
   document.querySelectorAll(".prose table").forEach(function (table) {

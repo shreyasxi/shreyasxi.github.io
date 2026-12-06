@@ -1,0 +1,47 @@
+{%- assign notes = include.notes -%}
+{% if notes and notes.size > 0 %}
+<section class="notes-reel" aria-labelledby="substack-notes-title" style="--notes-reel-duration: {{ notes.size | times: 8 }}s">
+  <div class="notes-reel__header">
+    <h2 class="notes-reel__title" id="substack-notes-title">Latest Substack Notes</h2>
+    <div class="notes-reel__actions">
+      <a class="notes-reel__all" href="https://substack.com/@shreynomics/notes" target="_blank" rel="noopener noreferrer">See all Notes ↗</a>
+      <button class="notes-reel__toggle" type="button" data-notes-reel-toggle aria-pressed="false" hidden>Pause motion</button>
+    </div>
+  </div>
+  <div class="notes-reel__viewport" tabindex="0" role="region" aria-label="Latest original Substack Notes">
+    <div class="notes-reel__track">
+      {% for copy in (1..2) %}
+      <div class="notes-reel__sequence"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {% for note in notes %}
+        <a class="notes-reel__card" href="{{ note.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Read Substack Note from {{ note.date | date: '%-d %b %Y' }}"{% if copy == 2 %} tabindex="-1"{% endif %}>
+          <span class="notes-reel__meta">
+            <span>Substack Note</span>
+            <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%-d %b %Y" }}</time>
+          </span>
+          {% if note.excerpt != "" %}
+          <span class="notes-reel__text">{{ note.excerpt | escape | newline_to_br }}</span>
+          {% elsif note.attachment_label %}
+          <span class="notes-reel__text">{{ note.attachment_label | escape }}</span>
+          {% else %}
+          <span class="notes-reel__text">A short note on Substack.</span>
+          {% endif %}
+          {% if note.attachment_label and note.excerpt != "" %}
+          <span class="notes-reel__attachment">{{ note.attachment_label | escape }}</span>
+          {% endif %}
+          <span class="notes-reel__read">Read on Substack <span aria-hidden="true">↗</span></span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="notes-reel notes-reel--empty" aria-labelledby="substack-notes-title">
+  <div class="notes-reel__header">
+    <h2 class="notes-reel__title" id="substack-notes-title">Latest Substack Notes</h2>
+    <a class="notes-reel__all" href="https://substack.com/@shreynomics/notes" target="_blank" rel="noopener noreferrer">See all Notes ↗</a>
+  </div>
+  <p class="notes-reel__empty">The Notes feed will appear here when the site build refreshes it.</p>
+</section>
+{% endif %}
