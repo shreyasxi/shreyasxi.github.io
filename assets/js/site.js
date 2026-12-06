@@ -262,6 +262,8 @@
     var track = reel.querySelector(".notes-reel__track");
     var sequence = reel.querySelector(".notes-reel__sequence");
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var vertical = window.matchMedia("(min-width: 75rem)");
+    if (!button || !viewport || !track || !sequence) return;
 
     var syncMotion = function () {
       reel.classList.toggle("is-moving", !motion.matches);
@@ -272,6 +274,7 @@
         button.textContent = "Pause motion";
         button.hidden = true;
         viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
       } else {
         button.hidden = false;
       }
@@ -292,16 +295,24 @@
       var index = cards.indexOf(card);
       var animation = track.getAnimations()[0];
       if (index >= 0 && animation) {
+        var cardOffset = vertical.matches
+          ? card.offsetTop - cards[0].offsetTop
+          : card.offsetLeft - cards[0].offsetLeft;
+        var sequenceLength = vertical.matches ? sequence.offsetHeight : sequence.offsetWidth;
         animation.currentTime = animation.effect.getTiming().duration *
-          (card.offsetLeft - cards[0].offsetLeft) / sequence.offsetWidth;
+          cardOffset / sequenceLength;
         viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
       }
     });
 
     reel.addEventListener("focusout", function (event) {
       if (reel.contains(event.relatedTarget)) return;
       reel.classList.remove("is-focus-paused");
-      if (!reel.classList.contains("is-paused")) viewport.scrollLeft = 0;
+      if (!reel.classList.contains("is-paused")) {
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+      }
     });
 
     onMediaChange(motion, syncMotion);

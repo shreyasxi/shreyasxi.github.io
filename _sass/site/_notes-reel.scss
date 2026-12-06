@@ -1,8 +1,9 @@
-/* A text-first counterpart to the Monitor's chart reel. */
+/* Substack Notes reel: horizontal on narrow screens, vertical in the Writing sidebar. */
 .notes-reel {
   --notes-reel-gap: 1rem;
+  min-width: 0;
   margin: 2.5rem 0 3rem;
-  padding: 1.5rem 0;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
 }
@@ -26,7 +27,7 @@
 .notes-reel__title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1.25;
 }
 
@@ -100,7 +101,7 @@
   flex-direction: column;
   width: 23rem;
   max-width: calc(100vw - 4rem);
-  min-height: 17rem;
+  min-height: 13rem;
   padding: 1.25rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -129,13 +130,16 @@
 }
 
 .notes-reel__text {
-  display: block;
+  display: -webkit-box;
+  overflow: hidden;
   margin-top: 1rem;
   color: var(--ink-2);
   font-family: var(--font-serif);
   font-size: 1.08rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
 }
 
 .notes-reel__attachment {
@@ -146,17 +150,6 @@
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.45;
-}
-
-.notes-reel__read {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 1rem;
-  color: var(--accent-text);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
 
 .notes-reel__empty {
@@ -197,6 +190,116 @@
   to { transform: translateX(-50%); }
 }
 
+@keyframes notes-reel-drift-up {
+  to { transform: translateY(-50%); }
+}
+
+@media (min-width: 75rem) {
+  .page-layout--notes-reel {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    grid-template-areas: "header header" "intro intro" "body notes";
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .page-layout--notes-reel .page-header { grid-area: header; }
+  .page-layout--notes-reel .notes-reel-intro {
+    grid-area: intro;
+    margin-bottom: 2.6rem;
+  }
+  .page-layout--notes-reel #page-content { grid-area: body; }
+  .page-layout--notes-reel #page-content > h2:first-child { margin-top: 0; }
+  .page-layout--notes-reel > .notes-reel { grid-area: notes; }
+
+  .page-layout--notes-reel > .notes-reel {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border: 0;
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .page-layout--notes-reel .notes-reel__header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__title {
+    font-size: 1.25rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__actions {
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__all,
+  .page-layout--notes-reel .notes-reel__toggle {
+    font-size: 0.7rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__viewport {
+    height: min(68vh, 38rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  }
+
+  .page-layout--notes-reel .notes-reel__track,
+  .page-layout--notes-reel .notes-reel__sequence {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .page-layout--notes-reel .notes-reel__sequence {
+    gap: 0.75rem;
+    padding: 0 0 0.75rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__card {
+    width: 100%;
+    max-width: none;
+    min-height: 11rem;
+    padding: 0.95rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    margin-top: 0.7rem;
+  }
+
+  .page-layout--notes-reel .notes-reel__attachment {
+    max-height: 2.5em;
+    overflow: hidden;
+  }
+
+  .page-layout--notes-reel .notes-reel {
+    --notes-reel-gap: 0.75rem;
+  }
+
+  .page-layout--notes-reel .notes-reel.is-moving .notes-reel__viewport {
+    overflow: hidden;
+  }
+
+  .page-layout--notes-reel .notes-reel.is-moving .notes-reel__track {
+    animation-name: notes-reel-drift-up;
+  }
+
+  .page-layout--notes-reel .notes-reel.is-focus-paused .notes-reel__viewport,
+  .page-layout--notes-reel .notes-reel.is-paused .notes-reel__viewport,
+  .page-layout--notes-reel .notes-reel__viewport:hover {
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 36rem) {
   .notes-reel__header {
     align-items: flex-start;
@@ -214,7 +317,7 @@
 
   .notes-reel__card {
     width: 20rem;
-    min-height: 16rem;
+    min-height: 12rem;
   }
 }
 
