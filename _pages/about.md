@@ -44,9 +44,9 @@ redirect_from:
       pricing. I am interested in how monetary policy signals shape market expectations, and why financial assets respond differently to the same information or implied policy sentiment.
     </p>
     <p>
-      These interests shape both my academic research and the projects I build.
+      These interests shape both my academic research and independent projects.
       The projects below include my master’s dissertation on ECB communication
-      and financial markets, alongside a platform for tracking global
+      and financial markets, alongside an automated platform for tracking global
       macroeconomic indicators and analysing RBI's monetary policy sentiment.
     </p>
     <div class="feature-grid">
@@ -69,42 +69,32 @@ redirect_from:
     <h2 class="home-section__title" id="how-i-work">How I Work</h2>
   </div>
   <div class="home-section__body">
-    <p>I tend to work from the problem backwards — understand what matters, find the right evidence, test the story carefully, automate what is repeatable, and communicate the result clearly.</p>
+    <p>I approach financial questions through structured research, economic intuition and quantitative analysis. I prefer to understand a problem in its context and develop an initial understanding independently before turning to analytical tools. Of course, AI can be useful, but introducing it too early can encourage premature framing before assumptions and competing explanations have been properly examined. I then use data and appropriate methods to test these ideas, assess what the evidence supports and communicate the findings clearly.</p>
     <ol class="research-workflow" role="list">
       <li class="research-workflow__stage">
         <span class="research-workflow__number" aria-hidden="true">01</span>
         <h3 class="research-workflow__title">Frame the problem</h3>
-        <p class="research-workflow__description">Start with the economic, financial or business question: what am I trying to understand, what would change the decision, and what evidence would help?</p>
-        <p class="research-workflow__example">From monetary-policy signals to market behaviour and corporate finance questions.</p>
-        <p class="research-workflow__tools">Economics · structured thinking · market intuition</p>
+        <p class="research-workflow__description"> Identify the underlying economic, financial or business question, the mechanisms involved and the evidence needed to investigate it.</p>
       </li>
       <li class="research-workflow__stage">
         <span class="research-workflow__number" aria-hidden="true">02</span>
         <h3 class="research-workflow__title">Build the evidence</h3>
-        <p class="research-workflow__description">Collect and validate data from official releases, market sources, APIs, company information and documents; clean it carefully and keep track of where it came from.</p>
-        <p class="research-workflow__example">MoSPI releases, NSE archives, market APIs, company data and research documents.</p>
-        <p class="research-workflow__tools">Python · pandas · APIs · SQL · Excel</p>
+        <p class="research-workflow__description">Collect, validate and organise information from official statistics, market data, company disclosures and academic research. Keep sources and assumptions traceable.</p>
       </li>
       <li class="research-workflow__stage">
         <span class="research-workflow__number" aria-hidden="true">03</span>
-        <h3 class="research-workflow__title">Analyse what matters</h3>
+        <h3 class="research-workflow__title">Analyse and test</h3>
         <p class="research-workflow__description">Use econometrics, financial analysis, time-series methods and economic reasoning to separate a plausible story from one the evidence supports.</p>
-        <p class="research-workflow__example">Econometric tests, valuation work, market relationships and robustness checks.</p>
-        <p class="research-workflow__tools">Econometrics · financial analysis · time series</p>
-      </li>
-      <li class="research-workflow__stage">
-        <span class="research-workflow__number" aria-hidden="true">04</span>
-        <h3 class="research-workflow__title">Automate what repeats</h3>
-        <p class="research-workflow__description">Turn recurring analysis into reproducible workflows, databases, scripts and dashboards so the same work does not need to be rebuilt manually.</p>
-        <p class="research-workflow__example">Weekly macro dashboards, scheduled source pipelines and reproducible analysis.</p>
-        <p class="research-workflow__tools">Python · Git · GitHub Actions · databases · validation</p>
       </li>
       <li class="research-workflow__stage">
         <span class="research-workflow__number" aria-hidden="true">05</span>
         <h3 class="research-workflow__title">Communicate the result</h3>
         <p class="research-workflow__description">Translate the analysis into a clear chart, memo, dashboard, presentation or piece of writing that helps someone understand the conclusion quickly.</p>
-        <p class="research-workflow__example">Research papers, finance projects, dashboards, charts and public writing.</p>
-        <p class="research-workflow__tools">Data visualisation · presentations · clear writing</p>
+      </li>
+      <li class="research-workflow__stage">
+        <span class="research-workflow__number" aria-hidden="true">04</span>
+        <h3 class="research-workflow__title">Automate what repeats</h3>
+        <p class="research-workflow__description">Turn recurring analysis into reproducible workflows, databases, scripts and dashboards so the same work does not need to be rebuilt manually.</p>
       </li>
     </ol>
     <div class="workflow-tools" aria-labelledby="tools-i-use">
