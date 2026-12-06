@@ -15,6 +15,14 @@ It is a Jekyll site hosted on GitHub Pages. It started as a fork of the Academic
 
 To run it locally (Ruby 3.3):
 
+Refresh the Notes data with **python3 scripts/sync_substack_notes.py** before
+previewing. The Writing page Notes reel is refreshed every six hours by the
+Pages workflow; it includes only original Notes from the public shreynomics
+profile, filtering out replies, restacks, and publication posts. This uses an
+undocumented Substack activity endpoint, so a Substack change can stop refreshes
+until the importer is updated. The repository's GitHub Pages source must be set
+to GitHub Actions for the scheduled builds to publish.
+
 ```bash
 bundle install
 bundle exec jekyll serve --livereload   # http://localhost:4000
