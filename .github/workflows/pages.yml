@@ -35,7 +35,12 @@ jobs:
           python-version: "3.12"
 
       - name: Refresh original Substack Notes
-        run: python scripts/sync_substack_notes.py
+        run: |
+          if python scripts/sync_substack_notes.py; then
+            echo "Refreshed the original Substack Notes snapshot."
+          else
+            echo "::warning::Substack Notes refresh failed; building with the last committed snapshot."
+          fi
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
