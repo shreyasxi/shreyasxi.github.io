@@ -1,13 +1,17 @@
-{%- assign notes = include.notes -%}
+{%- assign notes = include.notes | slice: 0, 15 -%}
 {% if notes and notes.size > 0 %}
 <aside class="notes-reel notes-reel--sidebar" aria-labelledby="substack-notes-title" style="--notes-reel-duration: {{ notes.size | times: 5 }}s">
   <div class="notes-reel__header">
     <h2 class="notes-reel__title" id="substack-notes-title">Latest Substack Notes</h2>
     <div class="notes-reel__actions">
       <a class="notes-reel__all" href="https://substack.com/@shreynomics/notes" target="_blank" rel="noopener noreferrer">See all Notes ↗</a>
-      <button class="notes-reel__toggle" type="button" data-notes-reel-toggle aria-pressed="false" hidden>Pause motion</button>
+      <button class="notes-reel__toggle" type="button" data-notes-reel-toggle aria-label="Pause motion" title="Pause motion" aria-pressed="false" hidden>
+        <svg data-pause-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg data-play-icon viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.8c0-.8.9-1.2 1.6-.8l9.2 5.6c.7.4.7 1.4 0 1.8l-9.2 5.6c-.7.4-1.6 0-1.6-.8z"/></svg>
+      </button>
     </div>
   </div>
+  <div class="notes-reel__panel">
   <div class="notes-reel__viewport" tabindex="0" role="region" aria-label="Latest original Substack Notes">
     <div class="notes-reel__track">
       {% for copy in (1..2) %}
@@ -34,6 +38,7 @@
       {% endfor %}
     </div>
   </div>
+  </div>
 </aside>
 {% else %}
 <aside class="notes-reel notes-reel--sidebar notes-reel--empty" aria-labelledby="substack-notes-title">
@@ -41,6 +46,8 @@
     <h2 class="notes-reel__title" id="substack-notes-title">Latest Substack Notes</h2>
     <a class="notes-reel__all" href="https://substack.com/@shreynomics/notes" target="_blank" rel="noopener noreferrer">See all Notes ↗</a>
   </div>
-  <p class="notes-reel__empty">The Notes feed will appear here when the site build refreshes it.</p>
+  <div class="notes-reel__panel">
+    <p class="notes-reel__empty">The Notes feed will appear here when the site build refreshes it.</p>
+  </div>
 </aside>
 {% endif %}

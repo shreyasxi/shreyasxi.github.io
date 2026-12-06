@@ -264,14 +264,19 @@
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var vertical = window.matchMedia("(min-width: 75rem)");
     if (!button || !viewport || !track || !sequence) return;
+    var updateToggle = function (paused) {
+      var label = paused ? "Resume motion" : "Pause motion";
+      button.setAttribute("aria-pressed", String(paused));
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    };
 
     var syncMotion = function () {
       reel.classList.toggle("is-moving", !motion.matches);
       if (motion.matches) {
         reel.classList.remove("is-paused");
         reel.classList.remove("is-focus-paused");
-        button.setAttribute("aria-pressed", "false");
-        button.textContent = "Pause motion";
+        updateToggle(false);
         button.hidden = true;
         viewport.scrollLeft = 0;
         viewport.scrollTop = 0;
@@ -282,8 +287,7 @@
 
     button.addEventListener("click", function () {
       var paused = reel.classList.toggle("is-paused");
-      button.setAttribute("aria-pressed", String(paused));
-      button.textContent = paused ? "Resume motion" : "Pause motion";
+      updateToggle(paused);
     });
 
     reel.addEventListener("focusin", function (event) {
